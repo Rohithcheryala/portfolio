@@ -1,0 +1,81 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout title="Blog — Rohith Cheryala">
+  <section class="min-h-screen pt-32 pb-20 px-6 md:px-12 lg:px-24">
+    <div class="max-w-4xl">
+      <!-- Masthead -->
+      <div class="h-0.75 bg-ink mb-1"></div>
+      <div class="h-px bg-ink mb-6"></div>
+
+      <div class="flex items-baseline gap-4 mb-10">
+        <span class="font-mono text-xs text-muted tracking-widest uppercase"
+          >Archive</span
+        >
+        <span class="text-muted">&mdash;</span>
+        <span class="font-mono text-xs text-muted tracking-widest uppercase"
+          >Blog</span
+        >
+      </div>
+
+      <h1 class="font-serif text-5xl md:text-6xl font-bold tracking-tight mb-4">
+        Writings<span class="text-red">.</span>
+      </h1>
+      <p class="text-ink-light mb-16 max-w-lg">
+        Notes on building things, technical decisions, and occasional opinions.
+      </p>
+
+      <hr class="rule mb-8" />
+
+      <!-- Posts -->
+      {
+        posts.map((post, i) => (
+          <a
+            href={`/blog/${post.id}`}
+            class="group block py-6 border-b border-border hover:border-red transition-colors"
+            data-hover
+          >
+            <div class="flex flex-wrap items-baseline justify-between gap-4">
+              <div>
+                <h2 class="font-serif text-xl md:text-2xl font-bold group-hover:text-red transition-colors">
+                  {post.data.title}
+                </h2>
+                <p class="text-sm text-muted mt-1">{post.data.description}</p>
+              </div>
+              <span class="font-mono text-xs text-muted shrink-0">
+                {post.data.date.toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                })}
+              </span>
+            </div>
+          </a>
+        ))
+      }
+
+      {
+        posts.length === 0 && (
+          <p class="text-muted italic py-12">
+            Nothing published yet. Check back soon.
+          </p>
+        )
+      }
+
+      <div class="mt-12">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 text-sm text-muted hover:text-ink transition-colors"
+        >
+          <span>&larr;</span> Back home
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

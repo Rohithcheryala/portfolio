@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Playfair Display', 'Georgia', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --color-cream: #f5f0e8;
+  --color-cream-dark: #ebe4d6;
+  --color-ink: #1a1a1a;
+  --color-ink-light: #3d3d3d;
+  --color-red: #c23616;
+  --color-red-dark: #a02d12;
+  --color-navy: #2c3e50;
+  --color-muted: #8b7d6b;
+  --color-border: #d4c5a9;
+  --color-border-light: #e8dfd0;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-red);
+  color: var(--color-cream);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* Newspaper rule lines */
+.rule {
+  border: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.rule-thick {
+  border: none;
+  border-top: 3px double var(--color-ink);
+}
+
+/* Editorial link style */
+a.editorial {
+  text-decoration: underline;
+  text-decoration-color: var(--color-red);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s;
+}
+
+a.editorial:hover {
+  text-decoration-color: var(--color-ink);
+}
+
+/* Stamp effect */
+.stamp {
+  display: inline-block;
+  border: 2px solid var(--color-red);
+  color: var(--color-red);
+  padding: 2px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transform: rotate(-2deg);
+  opacity: 0.85;
+}
+
+/* Paper texture overlay */
+.paper-texture::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Column rule for newspaper-style layouts */
+.col-rule {
+  border-right: 1px solid var(--color-border);
+}
+
+/* Drop cap */
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.5em;
+  line-height: 0.8;
+  margin-right: 0.1em;
+  margin-top: 0.05em;
+  color: var(--color-red);
+  font-weight: 700;
+}
+
+/* Red marker underline */
+.mark-red {
+  background-image: linear-gradient(transparent 60%, rgba(194, 54, 22, 0.15) 60%);
+}
